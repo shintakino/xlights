@@ -47,3 +47,32 @@ This project allows you to use an Arduino Nano to control WS2812B (Neopixel) LED
 ## Usage
 1.  Ensure the xLights "Output to Lights" bulb icon is ON.
 2.  Play a sequence or use the "Test" tab to send data to your LEDs.
+
+## Setup for Standard (PWM) LEDs
+
+If you want to control standard single-color LEDs or RGB LEDs (non-addressable) instead of WS2812B strips:
+
+### 1. Hardware Setup (PWM)
+1.  **Arduino Nano**: Connect to PC via USB.
+2.  **LEDs**:
+    -   Connect the positive leg (Anode) of the LED to a **PWM pin** (e.g., 3, 5, 6, 9, 10, 11) via a current-limiting resistor (e.g., 220Ω).
+    -   Connect the negative leg (Cathode) to **GND**.
+    -   *For RGB LEDs*: Connect each color leg to a separate PWM pin.
+3.  **Note**: The provided code is configured for pins **3, 5, and 6** by default.
+
+### 2. Software Setup (PWM)
+1.  Open `pwm_led.ino` (NOT `main.ino`).
+2.  **Configuration**: 
+    -   Update the `ledPins[]` array in the code to match the pins you connected your LEDs to.
+    -   Example: `const int ledPins[] = {3, 5, 6};` (Currently set for 3 channels).
+3.  Upload the `pwm_led.ino` sketch.
+
+### 3. xLights Configuration (PWM)
+1.  Add a **Serial** controller as described in the general setup.
+2.  **Channels**: Set this to the number of pins you defined. (e.g., if you have 3 LEDs on pins 3, 5, 6, set Channels to **3**).
+3.  **Models**:
+    -   Create a "Single Line" model or "Star" model.
+    -   Set **# Strings** to the number of LEDs.
+    -   Set **Nodes/String** to 1.
+    -   If using RGB, map the 3 channels to the RGB colors in the Color property.
+
